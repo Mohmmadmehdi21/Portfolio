@@ -62,7 +62,7 @@ export function Projects() {
                   onClick={() => setActiveFilter(option)}
                   className={`font-mono-tech rounded-full border px-4 py-2 text-[10px] uppercase tracking-[0.16em] transition cursor-pointer ${
                     selected
-                      ? "border-[#C4B5FD] bg-[#8B5CF6] text-white shadow-[0_0_18px_rgba(139,92,246,0.4)]"
+                      ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_18px_rgba(124,58,237,0.45)]"
                       : "border-white/10 bg-[#141421] text-[#A1A1AA] hover:border-[#8B5CF6]/50 hover:text-white"
                   }`}
                 >
@@ -89,7 +89,7 @@ export function Projects() {
             href={socialConfig.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#141421] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[#8B5CF6]"
+            className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#141421] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid)]"
           >
             <Github className="h-3.5 w-3.5" />
             Visit GitHub Profile

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Code2,
@@ -31,12 +32,16 @@ export function BeyondCoding() {
       id="beyond"
       className="relative overflow-hidden bg-[#080810] py-24 sm:py-32"
     >
-      {/* Atmospheric generated backdrop */}
+      {/* Atmospheric generated backdrop (lazy-loaded & converted to AVIF/WebP via next/image) */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <img
+        <Image
           src="/images/beyond-backdrop.jpg"
           alt=""
-          className="h-full w-full object-cover opacity-30"
+          fill
+          sizes="100vw"
+          quality={75}
+          loading="lazy"
+          className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#080810] via-[#080810]/70 to-[#080810]" />
       </div>
@@ -57,7 +62,7 @@ export function BeyondCoding() {
               <article className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(139,92,246,0.22)] bg-[#10101A]/75 p-6 backdrop-blur-md transition hover:-translate-y-1 hover:border-[#A78BFA]/55 sm:p-7">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 text-[#C4B5FD] transition group-hover:bg-[#8B5CF6] group-hover:text-white">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 text-[#C4B5FD] transition group-hover:bg-[var(--accent-solid)] group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">

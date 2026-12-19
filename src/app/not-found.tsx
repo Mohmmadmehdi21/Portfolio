@@ -23,7 +23,7 @@ export default function NotFound() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/"
-            className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-6 py-3 text-xs uppercase tracking-[0.18em] text-white transition hover:bg-[#7C3AED] hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]"
+            className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-6 py-3 text-xs uppercase tracking-[0.18em] text-white transition hover:bg-[var(--accent-solid-hover)] hover:shadow-[0_0_24px_rgba(124,58,237,0.5)]"
           >
             <ArrowLeft className="h-4 w-4" />
             Return Home

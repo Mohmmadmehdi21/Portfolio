@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
@@ -148,10 +149,13 @@ function GeometricCore({ reducedMotion }: { reducedMotion: boolean }) {
 function HeroFallbackVisual() {
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      <img
+      <Image
         src="/images/hero-crystal-fallback.jpg"
         alt="Abstract glowing purple geometric crystal"
-        className="h-full w-full object-cover opacity-80 mix-blend-screen"
+        fill
+        sizes="(max-width: 1024px) 100vw, 45vw"
+        priority
+        className="object-cover opacity-80 mix-blend-screen"
       />
     </div>
   );

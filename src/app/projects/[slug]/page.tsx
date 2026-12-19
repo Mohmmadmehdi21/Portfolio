@@ -114,7 +114,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[#7C3AED]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)]"
               >
                 <Github className="h-4 w-4" />
                 View Repository

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { ArrowDown, ArrowUpRight, FileText, Github, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -89,11 +90,13 @@ export function Hero() {
             className="font-mono-tech mb-6 inline-flex items-center gap-3 rounded-full border border-[#8B5CF6]/35 bg-[#141421]/85 py-1.5 pl-1.5 pr-4 text-[10px] uppercase tracking-[0.22em] text-[#C4B5FD] sm:text-[11px]"
           >
             {profile.hasProfileImage ? (
-              <img
+              <Image
                 src={profile.profileImage}
                 alt={profile.fullName}
                 width={28}
                 height={28}
+                sizes="28px"
+                priority
                 className="h-7 w-7 rounded-full border border-[#A78BFA]/60 object-cover object-top"
               />
             ) : (

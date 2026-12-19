@@ -12,7 +12,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#8B5CF6] text-white hover:bg-[#7C3AED] border border-[#A78BFA]/40 shadow-[0_0_24px_rgba(139,92,246,0.28)] hover:shadow-[0_0_32px_rgba(139,92,246,0.45)]",
+    "bg-[var(--accent-solid)] text-white hover:bg-[var(--accent-solid-hover)] border border-[#A78BFA]/45 shadow-[0_0_24px_rgba(124,58,237,0.32)] hover:shadow-[0_0_32px_rgba(124,58,237,0.5)]",
   secondary:
     "bg-transparent text-white border border-[rgba(139,92,246,0.4)] hover:border-[#A78BFA] hover:bg-[#8B5CF6]/10",
   ghost:

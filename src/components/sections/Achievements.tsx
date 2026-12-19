@@ -182,7 +182,7 @@ export function Achievements() {
                       {leadershipEntry.category}
                     </span>
                   </div>
-                  <span className="font-mono-tech rounded-full bg-[#8B5CF6] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white">
+                  <span className="font-mono-tech rounded-full bg-[var(--accent-solid)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white">
                     {leadershipEntry.abbreviation}
                   </span>
                 </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { FileText, GraduationCap, MapPin, ArrowUpRight, UserRound } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -43,13 +44,14 @@ export function About() {
               >
                 {profile.hasProfileImage ? (
                   <>
-                    <img
+                    <Image
                       src={profile.profileImage}
                       alt={`${profile.fullName} — Full Stack Developer`}
-                      width={1254}
-                      height={1254}
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover object-top"
+                      fill
+                      sizes="(max-width: 640px) 100vw, 384px"
+                      quality={82}
+                      loading="lazy"
+                      className="object-cover object-top"
                     />
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#080810]/92 via-[#080810]/45 to-transparent"

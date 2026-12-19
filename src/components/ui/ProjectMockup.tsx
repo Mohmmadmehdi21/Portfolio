@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import {
   Building2,
   Users,
@@ -30,11 +31,14 @@ interface ProjectMockupProps {
 export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProps) {
   if (screenshotPath) {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#8B5CF6]/30 bg-[#0D0D16]">
-        <img
+      <div className="relative min-h-[260px] h-full w-full overflow-hidden rounded-2xl border border-[#8B5CF6]/30 bg-[#0D0D16]">
+        <Image
           src={screenshotPath}
           alt={`${title} screenshot`}
-          className="h-full w-full object-cover"
+          fill
+          sizes="(max-width: 1024px) 100vw, 55vw"
+          loading="lazy"
+          className="object-cover"
         />
       </div>
     );

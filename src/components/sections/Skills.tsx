@@ -59,7 +59,7 @@ export function Skills() {
                 onClick={() => setActiveId(cat.id)}
                 className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
                   isActive
-                    ? "border-[#C4B5FD] bg-[#8B5CF6] text-white shadow-[0_0_22px_rgba(139,92,246,0.45)]"
+                    ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_22px_rgba(124,58,237,0.48)]"
                     : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
                 }`}
               >

@@ -56,7 +56,7 @@ function createLabelTexture(
     ctx.closePath();
 
     if (isActive) {
-      ctx.fillStyle = "#8B5CF6";
+      ctx.fillStyle = "#7C3AED";
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = "#C4B5FD";
@@ -298,7 +298,7 @@ function TechFallbackOrbit({ activeCategoryId, onSelectCategory }: EcosystemProp
               style={{ left: `${x}%`, top: `${y}%` }}
               className={`font-mono-tech absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.14em] transition cursor-pointer ${
                 active
-                  ? "border-[#C4B5FD] bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.6)]"
+                  ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.6)]"
                   : "border-[#8B5CF6]/35 bg-[#10101A] text-[#C4B5FD] hover:border-[#A78BFA]"
               }`}
             >

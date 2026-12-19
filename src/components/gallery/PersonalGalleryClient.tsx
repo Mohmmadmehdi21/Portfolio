@@ -168,7 +168,7 @@ export function PersonalGalleryClient() {
           }}
           className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
             activeFilter === "all"
-              ? "border-[#C4B5FD] bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)]"
+              ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.48)]"
               : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
           }`}
         >
@@ -190,7 +190,7 @@ export function PersonalGalleryClient() {
               }}
               className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
                 selected
-                  ? "border-[#C4B5FD] bg-[#8B5CF6] text-white shadow-[0_0_20px_rgba(139,92,246,0.45)]"
+                  ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.48)]"
                   : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
               }`}
             >
@@ -349,7 +349,7 @@ export function PersonalGalleryClient() {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photograph"
-                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/45 bg-[#0E0E18]/90 text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6] sm:left-4 cursor-pointer"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/45 bg-[#0E0E18]/90 text-white transition hover:border-[#C4B5FD] hover:bg-[var(--accent-solid)] sm:left-4 cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -366,7 +366,7 @@ export function PersonalGalleryClient() {
                 type="button"
                 onClick={showNext}
                 aria-label="Next photograph"
-                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/45 bg-[#0E0E18]/90 text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6] sm:right-4 cursor-pointer"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/45 bg-[#0E0E18]/90 text-white transition hover:border-[#C4B5FD] hover:bg-[var(--accent-solid)] sm:right-4 cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

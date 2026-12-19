@@ -199,7 +199,7 @@ export function Contact() {
                 <MagneticButton>
                   <Link
                     href={profile.hasResumePdf ? profile.resumePdfUrl : "/resume"}
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[#8B5CF6]"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid)]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     {profile.hasResumePdf ? "Download Resume" : "View Resume"}
@@ -413,7 +413,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status.kind === "loading"}
-                  className="font-mono-tech inline-flex items-center justify-center gap-2 rounded-full bg-[#8B5CF6] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(139,92,246,0.3)] transition hover:bg-[#7C3AED] hover:shadow-[0_0_32px_rgba(139,92,246,0.5)] disabled:opacity-60 cursor-pointer"
+                  className="font-mono-tech inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-solid)] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white shadow-[0_0_24px_rgba(124,58,237,0.34)] transition hover:bg-[var(--accent-solid-hover)] hover:shadow-[0_0_32px_rgba(124,58,237,0.52)] disabled:opacity-60 cursor-pointer"
                 >
                   {status.kind === "loading" ? (
                     <>

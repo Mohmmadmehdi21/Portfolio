@@ -59,7 +59,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
                 className={cn(
                   "font-mono-tech rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.14em]",
                   project.tier === "FEATURED"
-                    ? "bg-[#8B5CF6] text-white"
+                    ? "bg-[var(--accent-solid)] text-white"
                     : "border border-[#C4B5FD]/35 bg-[#8B5CF6]/15 text-[#C4B5FD]"
                 )}
               >
@@ -97,7 +97,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
           <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
             <Link
               href={`/projects/${project.slug}`}
-              className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[#8B5CF6] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[#7C3AED] hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]"
+              className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)] hover:shadow-[0_0_24px_rgba(124,58,237,0.5)]"
             >
               View Details
               <ArrowUpRight className="h-3.5 w-3.5" />

@@ -5,6 +5,8 @@
   --color-bg-secondary: #10101a;
   --color-bg-card: #141421;
   --color-accent-primary: #8b5cf6;
+  --color-accent-solid: #7c3aed;
+  --color-accent-solid-hover: #6d28d9;
   --color-accent-secondary: #a78bfa;
   --color-accent-highlight: #c4b5fd;
   --color-text-primary: #ffffff;
@@ -22,6 +24,8 @@
   --bg-secondary: #10101a;
   --bg-card: #141421;
   --accent-primary: #8b5cf6;
+  --accent-solid: #7c3aed;
+  --accent-solid-hover: #6d28d9;
   --accent-secondary: #a78bfa;
   --accent-highlight: #c4b5fd;
   --text-primary: #ffffff;

@@ -113,7 +113,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavigate("/#contact", "contact")}
-              className="font-mono-tech hidden items-center rounded-full border border-[#8B5CF6]/55 bg-[#8B5CF6]/15 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#8B5CF6] hover:shadow-[0_0_24px_rgba(139,92,246,0.45)] cursor-pointer lg:inline-flex"
+              className="font-mono-tech hidden items-center rounded-full border border-[#8B5CF6]/55 bg-[#8B5CF6]/15 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[var(--accent-solid)] hover:shadow-[0_0_24px_rgba(124,58,237,0.48)] cursor-pointer lg:inline-flex"
             >
               Let&apos;s Talk
             </button>
