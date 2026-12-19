@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #080810;
+  --color-bg-secondary: #10101a;
+  --color-bg-card: #141421;
+  --color-accent-primary: #8b5cf6;
+  --color-accent-secondary: #a78bfa;
+  --color-accent-highlight: #c4b5fd;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a1a1aa;
+  --color-border-subtle: rgba(139, 92, 246, 0.25);
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080810;
+  --bg-secondary: #10101a;
+  --bg-card: #141421;
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #a78bfa;
+  --accent-highlight: #c4b5fd;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --border-purple: rgba(139, 92, 246, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.38);
+  color: #ffffff;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080810;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.75);
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-space-mono), "Space Mono", monospace;
+}
+
+/* Subtle architectural grid background */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle noise grain overlay for cinematic texture */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Selective accent text gradient */
+.text-accent-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, #c4b5fd 42%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle purple ambient radial */
+.ambient-orb {
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.22) 0%,
+    rgba(139, 92, 246, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+/* Subtle card surface */
+.surface-card {
+  background: rgba(20, 20, 33, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.surface-card:hover {
+  border-color: rgba(167, 139, 250, 0.48);
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+/* Marquee / subtle pulse keyframes */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 36s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 28s linear infinite;
+}
+
+.animate-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-slow-spin,
+  .animate-slow-spin-reverse,
+  .animate-float-y {
+    animation: none !important;
+  }
+}
+
+/* Print styles for /resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
