@@ -65,11 +65,11 @@ export function BeyondCoding() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 text-[#C4B5FD] transition group-hover:bg-[var(--accent-solid)] group-hover:text-white">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
                       0{idx + 1}
                     </span>
                   </div>
-                  <p className="font-mono-tech mt-6 text-[10px] uppercase tracking-[0.2em] text-[#A78BFA]">
+                  <p className="font-mono-tech mt-6 text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
                     {item.category}
                   </p>
                   <h3 className="font-display mt-2 text-xl font-bold text-white">
@@ -81,7 +81,7 @@ export function BeyondCoding() {
                 </div>
                 {isGalleryCard ? (
                   <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                    <span className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C4B5FD] transition group-hover:text-white">
+                    <span className="font-mono-tech inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#C4B5FD] transition group-hover:text-white">
                       Explore Gallery
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -109,14 +109,14 @@ export function BeyondCoding() {
         </div>
 
         <ScrollReveal delay={0.18} className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#10101A]/70 px-6 py-4 backdrop-blur-md">
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
             Languages Spoken
           </span>
           <div className="flex flex-wrap gap-2">
             {profile.languages.map((lang) => (
               <span
                 key={lang}
-                className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-3.5 py-1 text-[10px] uppercase tracking-[0.18em] text-white"
+                className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-3.5 py-1 text-xs uppercase tracking-[0.18em] text-white"
               >
                 {lang}
               </span>

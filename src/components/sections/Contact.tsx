@@ -44,13 +44,13 @@ export function Contact() {
     message: "",
     website: "",
   });
-  const [formStartedAt, setFormStartedAt] = useState<number>(0);
+  const formStartedAtRef = React.useRef(0);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setFormStartedAt(Date.now());
+    formStartedAtRef.current = Date.now();
   }, []);
 
   const handleCopyEmail = async () => {
@@ -78,10 +78,19 @@ export function Contact() {
     if (status.kind === "loading") return;
     setFieldErrors({});
 
-    const parsed = contactSchema.safeParse({
-      ...form,
-      formStartedAt,
-    });
+    // Read the submitted controls so browser autofill is included even when it
+    // did not dispatch input/change events that update React state.
+    const submitted = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const values: FormState = {
+      name: String(submitted.name ?? form.name).trim(),
+      email: String(submitted.email ?? form.email).trim(),
+      subject: String(submitted.subject ?? form.subject).trim(),
+      message: String(submitted.message ?? form.message).trim(),
+      website: String(submitted.website ?? form.website),
+    };
+    setForm(values);
+    const formStartedAt = formStartedAtRef.current;
+    const parsed = contactSchema.safeParse({ ...values, formStartedAt });
 
     if (!parsed.success) {
       const nextErrors: Partial<Record<keyof FormState, string>> = {};
@@ -91,10 +100,11 @@ export function Contact() {
           nextErrors[key] = issue.message;
         }
       }
+      const firstIssue = parsed.error.issues[0];
       setFieldErrors(nextErrors);
       setStatus({
         kind: "error",
-        message: "Please review the highlighted fields before sending.",
+        message: firstIssue?.message || "Please review the highlighted fields before sending.",
       });
       return;
     }
@@ -114,11 +124,12 @@ export function Contact() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
+        const message = res.status === 429
+          ? "Too many requests. Please try again later."
+          : data?.error || "Could not send your message right now. Please reach out directly by email.";
         setStatus({
           kind: "error",
-          message:
-            data?.error ||
-            "Could not send your message right now. Please reach out directly by email.",
+          message,
           fallbackMailto: Boolean(data?.notConfigured) || res.status >= 500,
         });
         return;
@@ -129,7 +140,7 @@ export function Contact() {
         message: data?.message || "Your message has been delivered. Thank you for connecting!",
       });
       setForm({ name: "", email: "", subject: "", message: "", website: "" });
-      setFormStartedAt(Date.now());
+      formStartedAtRef.current = Date.now();
     } catch {
       setStatus({
         kind: "error",
@@ -182,7 +193,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[10px] uppercase tracking-wider text-[#C4B5FD] transition hover:border-[#A78BFA] cursor-pointer"
+                    className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-wider text-[#C4B5FD] transition hover:border-[#A78BFA] cursor-pointer"
                   >
                     {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copied ? "Copied" : "Copy"}
@@ -199,7 +210,7 @@ export function Contact() {
                 <MagneticButton>
                   <Link
                     href={profile.hasResumePdf ? profile.resumePdfUrl : "/resume"}
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid)]"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-5 py-3 text-xs uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid)]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     {profile.hasResumePdf ? "Download Resume" : "View Resume"}
@@ -211,7 +222,7 @@ export function Contact() {
                     href={socialConfig.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] hover:border-[#A78BFA] hover:text-white"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#D4D4D8] hover:border-[#A78BFA] hover:text-white"
                   >
                     <Github className="h-3.5 w-3.5" />
                     GitHub
@@ -219,7 +230,7 @@ export function Contact() {
                 ) : (
                   <span
                     title="Add githubUrl in src/data/social.ts"
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]/70"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#A1A1AA]/70"
                   >
                     <Github className="h-3.5 w-3.5" />
                     GitHub Soon
@@ -231,7 +242,7 @@ export function Contact() {
                     href={socialConfig.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-[#D4D4D8] hover:border-[#A78BFA] hover:text-white"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#D4D4D8] hover:border-[#A78BFA] hover:text-white"
                   >
                     <Linkedin className="h-3.5 w-3.5" />
                     LinkedIn
@@ -239,7 +250,7 @@ export function Contact() {
                 ) : (
                   <span
                     title="Add linkedinUrl in src/data/social.ts"
-                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]/70"
+                    className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#A1A1AA]/70"
                   >
                     <Linkedin className="h-3.5 w-3.5" />
                     LinkedIn Soon
@@ -264,6 +275,7 @@ export function Contact() {
                   name="website"
                   type="text"
                   tabIndex={-1}
+                  maxLength={255}
                   autoComplete="off"
                   value={form.website}
                   onChange={handleChange}
@@ -274,7 +286,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="font-mono-tech mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD]"
+                    className="font-mono-tech mb-2 block text-xs uppercase tracking-[0.2em] text-[#C4B5FD]"
                   >
                     Name *
                   </label>
@@ -283,6 +295,8 @@ export function Contact() {
                     name="name"
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={80}
                     autoComplete="name"
                     aria-invalid={Boolean(fieldErrors.name)}
                     aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
@@ -292,7 +306,7 @@ export function Contact() {
                     className="w-full rounded-xl border border-white/10 bg-[#0B0B14] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 transition focus:border-[#8B5CF6] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
                   />
                   {fieldErrors.name ? (
-                    <p id="contact-name-error" className="mt-1.5 text-xs text-rose-400">
+                    <p id="contact-name-error" className="mt-1.5 text-sm text-rose-400">
                       {fieldErrors.name}
                     </p>
                   ) : null}
@@ -301,7 +315,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="font-mono-tech mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD]"
+                    className="font-mono-tech mb-2 block text-xs uppercase tracking-[0.2em] text-[#C4B5FD]"
                   >
                     Email *
                   </label>
@@ -310,6 +324,7 @@ export function Contact() {
                     name="email"
                     type="email"
                     required
+                    maxLength={120}
                     autoComplete="email"
                     aria-invalid={Boolean(fieldErrors.email)}
                     aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
@@ -319,7 +334,7 @@ export function Contact() {
                     className="w-full rounded-xl border border-white/10 bg-[#0B0B14] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 transition focus:border-[#8B5CF6] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
                   />
                   {fieldErrors.email ? (
-                    <p id="contact-email-error" className="mt-1.5 text-xs text-rose-400">
+                    <p id="contact-email-error" className="mt-1.5 text-sm text-rose-400">
                       {fieldErrors.email}
                     </p>
                   ) : null}
@@ -329,7 +344,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-subject"
-                  className="font-mono-tech mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD]"
+                  className="font-mono-tech mb-2 block text-xs uppercase tracking-[0.2em] text-[#C4B5FD]"
                 >
                   Subject *
                 </label>
@@ -338,6 +353,9 @@ export function Contact() {
                   name="subject"
                   type="text"
                   required
+                  minLength={3}
+                  maxLength={140}
+                  autoComplete="off"
                   aria-invalid={Boolean(fieldErrors.subject)}
                   aria-describedby={fieldErrors.subject ? "contact-subject-error" : undefined}
                   value={form.subject}
@@ -346,7 +364,7 @@ export function Contact() {
                   className="w-full rounded-xl border border-white/10 bg-[#0B0B14] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 transition focus:border-[#8B5CF6] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
                 />
                 {fieldErrors.subject ? (
-                  <p id="contact-subject-error" className="mt-1.5 text-xs text-rose-400">
+                  <p id="contact-subject-error" className="mt-1.5 text-sm text-rose-400">
                     {fieldErrors.subject}
                   </p>
                 ) : null}
@@ -355,7 +373,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="font-mono-tech mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD]"
+                  className="font-mono-tech mb-2 block text-xs uppercase tracking-[0.2em] text-[#C4B5FD]"
                 >
                   Message *
                 </label>
@@ -364,6 +382,9 @@ export function Contact() {
                   name="message"
                   required
                   rows={5}
+                  minLength={12}
+                  maxLength={3000}
+                  autoComplete="off"
                   aria-invalid={Boolean(fieldErrors.message)}
                   aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                   value={form.message}
@@ -372,7 +393,7 @@ export function Contact() {
                   className="w-full resize-none rounded-xl border border-white/10 bg-[#0B0B14] px-4 py-3 text-sm leading-relaxed text-white placeholder-[#A1A1AA]/50 transition focus:border-[#8B5CF6] focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
                 />
                 {fieldErrors.message ? (
-                  <p id="contact-message-error" className="mt-1.5 text-xs text-rose-400">
+                  <p id="contact-message-error" className="mt-1.5 text-sm text-rose-400">
                     {fieldErrors.message}
                   </p>
                 ) : null}
@@ -400,7 +421,7 @@ export function Contact() {
                   {status.fallbackMailto ? (
                     <a
                       href={`mailto:${profile.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
-                      className="font-mono-tech ml-7 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C4B5FD] underline underline-offset-4 hover:text-white"
+                      className="font-mono-tech ml-7 inline-flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#C4B5FD] underline underline-offset-4 hover:text-white"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       Open Pre-filled Email Draft
@@ -427,7 +448,7 @@ export function Contact() {
                     </>
                   )}
                 </button>
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]/75">
+                <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A1A1AA]/75">
                   Validated · Spam Protected
                 </span>
               </div>

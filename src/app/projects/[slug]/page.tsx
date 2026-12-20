@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* Back Breadcrumb */}
         <Link
           href="/#projects"
-          className="font-mono-tech inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] transition hover:text-[#C4B5FD]"
+          className="font-mono-tech inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#A1A1AA] transition hover:text-[#C4B5FD]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to All Projects
@@ -91,10 +91,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               PROJECT {project.number}
             </span>
             <span className="h-px w-6 bg-[#8B5CF6]/45" aria-hidden="true" />
-            <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+            <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-xs uppercase tracking-[0.16em] text-[#C4B5FD]">
               {project.status}
             </span>
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
               {project.timeframe}
             </span>
           </div>
@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {project.title}
           </h1>
           <p className="mt-3 text-lg text-[#C4B5FD] sm:text-xl">{project.subtitle}</p>
-          <p className="font-mono-tech mt-3 text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+          <p className="font-mono-tech mt-3 text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
             {project.category}
           </p>
 
@@ -114,13 +114,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)]"
               >
                 <Github className="h-4 w-4" />
                 View Repository
               </a>
             ) : (
-              <span className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#141421] px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+              <span className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#141421] px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
                 <Github className="h-4 w-4 text-[#A78BFA]" />
                 Repository Link Configurable
               </span>
@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:bg-[#8B5CF6]/15"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white transition hover:bg-[#8B5CF6]/15"
               >
                 <ExternalLink className="h-4 w-4" />
                 Live Demo
@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* 1. Overview & 2. Problem Statement */}
         <section className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="rounded-3xl border border-[rgba(139,92,246,0.25)] bg-[#10101A]/90 p-7 sm:p-9 lg:col-span-7">
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+            <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
               01 / Project Overview
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#D4D4D8]">
@@ -163,7 +163,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="rounded-3xl border border-white/10 bg-[#141421]/85 p-7 sm:p-9 lg:col-span-5">
             <div className="flex items-center gap-2 text-[#A78BFA]">
               <AlertTriangle className="h-4 w-4" />
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em]">
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em]">
                 02 / Problem Statement
               </p>
             </div>
@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="rounded-3xl border border-white/10 bg-[#10101A]/85 p-7 sm:p-9 lg:col-span-7">
             <div className="flex items-center gap-2 text-[#A78BFA]">
               <Target className="h-4 w-4" />
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em]">
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em]">
                 03 / Project Objectives
               </p>
             </div>
@@ -195,7 +195,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="rounded-3xl border border-[rgba(139,92,246,0.25)] bg-[#141421]/85 p-7 sm:p-9 lg:col-span-5">
             <div className="flex items-center gap-2 text-[#A78BFA]">
               <Layers className="h-4 w-4" />
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em]">
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em]">
                 05 / Technology Stack
               </p>
             </div>
@@ -203,7 +203,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#0C0C16] px-3.5 py-1.5 text-[11px] uppercase tracking-wider text-white"
+                  className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#0C0C16] px-3.5 py-1.5 text-xs uppercase tracking-wider text-white"
                 >
                   {tech}
                 </span>
@@ -214,7 +214,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* 4. Features (explicitly labeled by status) */}
         <section className="mt-14">
-          <p className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[#A78BFA]">
+          <p className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#A78BFA]">
             04 / Capabilities &amp; Status
           </p>
           <h2 className="font-display mt-2 text-3xl font-bold uppercase tracking-tight text-white">
@@ -234,7 +234,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       {feature.title}
                     </h3>
                     <span
-                      className={`font-mono-tech inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[9px] uppercase tracking-wider ${featureBadgeStyle[feature.status]}`}
+                      className={`font-mono-tech inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs uppercase tracking-wider ${featureBadgeStyle[feature.status]}`}
                     >
                       <Icon className="h-3 w-3" />
                       {feature.status}
@@ -254,7 +254,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <div className="rounded-3xl border border-white/10 bg-[#10101A]/85 p-7 sm:p-9">
             <div className="flex items-center gap-2 text-[#A78BFA]">
               <Compass className="h-4 w-4" />
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em]">
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em]">
                 06 / Development Approach
               </p>
             </div>
@@ -269,7 +269,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           <div className="rounded-3xl border border-[rgba(139,92,246,0.22)] bg-[#141421]/85 p-7 sm:p-9">
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+            <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
               08 / Challenges &amp; Learnings
             </p>
             <ul className="mt-5 space-y-3">
@@ -292,7 +292,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             href={`/projects/${prevProject.slug}`}
             className="group flex flex-col rounded-2xl border border-white/10 bg-[#10101A]/80 p-5 transition hover:border-[#8B5CF6]/55"
           >
-            <span className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            <span className="font-mono-tech inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
               <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-1" />
               Previous Project
             </span>
@@ -305,7 +305,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             href={`/projects/${nextProject.slug}`}
             className="group flex flex-col items-end rounded-2xl border border-white/10 bg-[#10101A]/80 p-5 text-right transition hover:border-[#8B5CF6]/55"
           >
-            <span className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            <span className="font-mono-tech inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
               Next Project
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
             </span>

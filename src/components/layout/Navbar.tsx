@@ -76,7 +76,7 @@ export function Navbar() {
             <span className="font-display flex h-9 w-9 items-center justify-center rounded-lg border border-[#8B5CF6]/50 bg-[#141421] text-xs font-bold tracking-wider text-white transition group-hover:border-[#C4B5FD] group-hover:shadow-[0_0_18px_rgba(139,92,246,0.45)]">
               {profile.monogram}
             </span>
-            <span className="hidden font-display text-sm font-semibold uppercase tracking-[0.14em] text-white sm:inline">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.1em] text-white sm:text-sm sm:tracking-[0.14em]">
               {profile.fullName}
             </span>
           </Link>
@@ -88,11 +88,17 @@ export function Navbar() {
             {navItems.map((item) => {
               const isActive = activeSection === item.sectionId;
               return (
-                <button
+                <Link
                   key={item.sectionId}
-                  type="button"
-                  onClick={() => handleNavigate(item.href, item.sectionId)}
-                  className={`font-mono-tech relative rounded-full px-3 xl:px-4 py-1.5 text-[10px] xl:text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors cursor-pointer ${isActive
+                  href={item.href}
+                  onClick={(event) => {
+                    if (pathname === "/") {
+                      event.preventDefault();
+                      scrollToSection(item.sectionId);
+                    }
+                  }}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`font-mono-tech relative rounded-full px-3 xl:px-4 py-1.5 text-xs uppercase tracking-[0.14em] xl:tracking-[0.16em] whitespace-nowrap transition-colors cursor-pointer ${isActive
                     ? "text-white"
                     : "text-[#A1A1AA] hover:text-white"
                     }`}
@@ -104,7 +110,7 @@ export function Navbar() {
                     />
                   ) : null}
                   {item.label}
-                </button>
+                </Link>
               );
             })}
           </nav>
@@ -113,16 +119,18 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavigate("/#contact", "contact")}
-              className="font-mono-tech hidden items-center rounded-full border border-[#8B5CF6]/55 bg-[#8B5CF6]/15 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[var(--accent-solid)] hover:shadow-[0_0_24px_rgba(124,58,237,0.48)] cursor-pointer lg:inline-flex"
+              className="font-mono-tech hidden items-center rounded-full border border-[#8B5CF6]/55 bg-[#8B5CF6]/15 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[var(--accent-solid)] hover:shadow-[0_0_24px_rgba(124,58,237,0.48)] cursor-pointer lg:inline-flex"
             >
               Let&apos;s Talk
             </button>
 
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8B5CF6]/40 bg-[#141421]/90 text-white transition hover:border-[#A78BFA] lg:hidden"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/40 bg-[#141421]/90 text-white transition hover:border-[#A78BFA] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>

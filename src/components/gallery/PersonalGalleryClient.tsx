@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, Expand, Monitor, Users } from "lucide-react";
 import {
   galleryCategories,
@@ -113,15 +114,19 @@ export function PersonalGalleryClient() {
             className="relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#A78BFA] cursor-pointer"
             aria-label={`Open ${item.title} in full-screen lightbox`}
           >
-            <img
+            <Image
               src={item.src}
               alt={item.alt}
+              width={item.width}
+              height={item.height}
+              sizes="(max-width: 767px) 100vw, 50vw"
               loading="lazy"
               decoding="async"
+              unoptimized
               className="h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#080810]/65 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#C4B5FD]/50 bg-[#080810]/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md">
+              <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#C4B5FD]/50 bg-[#080810]/85 px-3 py-1.5 text-xs uppercase tracking-[0.16em] text-white backdrop-blur-md">
                 <Expand className="h-3 w-3 text-[#C4B5FD]" />
                 View Full
               </span>
@@ -134,11 +139,11 @@ export function PersonalGalleryClient() {
                 {item.title}
               </HeadingTag>
               {item.subgroup ? (
-                <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+                <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-2.5 py-0.5 text-xs uppercase tracking-[0.16em] text-[#C4B5FD]">
                   {item.subgroup === "online" ? "Online" : "Offline"}
                 </span>
               ) : item.date ? (
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A78BFA]">
+                <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A78BFA]">
                   {item.date}
                 </span>
               ) : null}
@@ -166,7 +171,7 @@ export function PersonalGalleryClient() {
             setActiveIndex(null);
             setActiveFilter("all");
           }}
-          className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
+          className={`font-mono-tech rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] transition cursor-pointer ${
             activeFilter === "all"
               ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.48)]"
               : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
@@ -188,7 +193,7 @@ export function PersonalGalleryClient() {
                 setActiveIndex(null);
                 setActiveFilter(cat.id);
               }}
-              className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
+              className={`font-mono-tech rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] transition cursor-pointer ${
                 selected
                   ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.48)]"
                   : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
@@ -215,7 +220,7 @@ export function PersonalGalleryClient() {
               <div className="space-y-5 border-b border-white/10 pb-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#A78BFA]">
+                    <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#A78BFA]">
                       {category.eyebrow
                         ? `${category.index} / ${category.eyebrow}`
                         : `Category ${category.index}`}
@@ -244,10 +249,10 @@ export function PersonalGalleryClient() {
                         key={entry.label}
                         className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/35 bg-[#141421] px-4 py-1.5"
                       >
-                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+                        <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
                           {entry.label}:
                         </span>
-                        <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-[#C4B5FD]">
+                        <span className="font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-[#C4B5FD]">
                           {entry.value}
                         </span>
                       </div>
@@ -274,10 +279,10 @@ export function PersonalGalleryClient() {
                               <h3 className="font-display text-lg font-bold uppercase tracking-[0.04em] text-white">
                                 {subgroup.title}
                               </h3>
-                              <p className="text-xs text-[#A1A1AA]">{subgroup.description}</p>
+                              <p className="text-sm text-[#A1A1AA]">{subgroup.description}</p>
                             </div>
                           </div>
-                          <span className="font-mono-tech self-start rounded-full border border-white/10 bg-[#080810] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#C4B5FD] sm:self-center">
+                          <span className="font-mono-tech self-start rounded-full border border-white/10 bg-[#080810] px-3 py-1 text-xs uppercase tracking-[0.18em] text-[#C4B5FD] sm:self-center">
                             {groupItems.length} Photos
                           </span>
                         </div>
@@ -289,7 +294,7 @@ export function PersonalGalleryClient() {
                     );
                   })}
 
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]/75">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A1A1AA]/75">
                     Privacy note: Participant names and meeting identifiers in online screenshots are obscured.
                   </p>
                 </div>
@@ -318,7 +323,7 @@ export function PersonalGalleryClient() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0">
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                 {getCategoryTitle(activeItem.category)}
                 {activeItem.subgroup
                   ? ` · ${activeItem.subgroup === "online" ? "Online Session" : "Offline Session"}`
@@ -355,9 +360,13 @@ export function PersonalGalleryClient() {
               </button>
             ) : null}
 
-            <img
+            <Image
               src={activeItem.src}
               alt={activeItem.alt}
+              width={activeItem.width}
+              height={activeItem.height}
+              sizes="90vw"
+              unoptimized
               className="max-h-[72vh] w-auto max-w-full rounded-2xl border border-[#8B5CF6]/30 object-contain shadow-[0_0_60px_rgba(139,92,246,0.2)]"
             />
 
@@ -379,7 +388,7 @@ export function PersonalGalleryClient() {
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-sm text-[#D4D4D8]">{activeItem.caption}</p>
-            <span className="font-mono-tech shrink-0 text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            <span className="font-mono-tech shrink-0 text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
               ← / → Navigate · Esc Close
             </span>
           </div>

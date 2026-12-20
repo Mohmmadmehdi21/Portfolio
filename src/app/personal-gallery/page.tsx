@@ -31,14 +31,14 @@ export default function PersonalGalleryPage() {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Link
           href="/#beyond"
-          className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#141421]/90 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[#C4B5FD] transition hover:border-[#C4B5FD] hover:text-white"
+          className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#141421]/90 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#C4B5FD] transition hover:border-[#C4B5FD] hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Portfolio
         </Link>
 
         <header className="mt-10 max-w-3xl">
-          <div className="font-mono-tech mb-4 inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-[#A78BFA]">
+          <div className="font-mono-tech mb-4 inline-flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-[#A78BFA]">
             <span className="inline-block h-px w-8 bg-[#8B5CF6]/70" aria-hidden="true" />
             <span>Personal Photography &amp; Moments</span>
           </div>

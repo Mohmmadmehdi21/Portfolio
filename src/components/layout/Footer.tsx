@@ -32,7 +32,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#A78BFA]">
+            <p className="font-mono-tech text-xs uppercase tracking-[0.26em] text-[#A78BFA]">
               {profile.monogram} · {profile.location}
             </p>
             <h3 className="font-display mt-3 text-3xl font-bold uppercase tracking-[-0.03em] text-white sm:text-4xl">
@@ -48,7 +48,7 @@ export function Footer() {
               <Link
                 key={item.sectionId}
                 href={item.href}
-                className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA] transition hover:text-[#C4B5FD]"
+                className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A1A1AA] transition hover:text-[#C4B5FD]"
               >
                 {item.label}
               </Link>
@@ -60,7 +60,7 @@ export function Footer() {
               type="button"
               onClick={handleBackToTop}
               aria-label="Scroll back to top"
-              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#141421] px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6]/20 cursor-pointer"
+              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#141421] px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6]/20 cursor-pointer"
             >
               <ArrowUp className="h-3.5 w-3.5 text-[#A78BFA]" />
               Top
@@ -87,7 +87,7 @@ export function Footer() {
                     <ArrowUpRight className="h-3 w-3 opacity-60" />
                   ) : null}
                   {link.isPlaceholder ? (
-                    <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#A78BFA]/70">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A78BFA]/70">
                       soon
                     </span>
                   ) : null}
@@ -96,7 +96,7 @@ export function Footer() {
             })}
           </div>
 
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+          <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
             © {year} {profile.fullName}. All rights reserved.
           </p>
         </div>

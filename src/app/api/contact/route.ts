@@ -5,10 +5,19 @@ import { profile } from "@/data/profile";
 // Best-effort in-memory rate limit per IP (resets across serverless cold starts)
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_REQUEST_BYTES = 10_000;
 const requestLog = new Map<string, number[]>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  // Prune expired entries occasionally so the map stays bounded on long-lived servers
+  if (requestLog.size > 500) {
+    for (const [key, list] of requestLog.entries()) {
+      const fresh = list.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) requestLog.delete(key);
+      else requestLog.set(key, fresh);
+    }
+  }
   const timestamps = (requestLog.get(ip) ?? []).filter(
     (t) => now - t < RATE_LIMIT_WINDOW_MS
   );
@@ -32,6 +41,11 @@ function escapeHtml(value: string): string {
 
 export async function POST(request: Request) {
   try {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_REQUEST_BYTES) {
+      return NextResponse.json({ error: "Request is too large." }, { status: 413 });
+    }
+
     const ip =
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       request.headers.get("x-real-ip") ||
@@ -39,12 +53,16 @@ export async function POST(request: Request) {
 
     if (isRateLimited(ip)) {
       return NextResponse.json(
-        { error: "Too many messages sent recently. Please wait a few minutes and try again." },
+        { error: "Too many requests. Please try again later." },
         { status: 429 }
       );
     }
 
-    const body = await request.json().catch(() => null);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
+      return NextResponse.json({ error: "Request is too large." }, { status: 413 });
+    }
+    const body = await Promise.resolve().then(() => JSON.parse(rawBody)).catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
     }
@@ -81,10 +99,16 @@ export async function POST(request: Request) {
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
     const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || profile.email;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
+    const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim();
 
     // Option 1: Deliver securely via Resend API
     if (resendApiKey) {
+      if (!fromEmail) {
+        return NextResponse.json(
+          { error: "Email service is temporarily unavailable.", notConfigured: true },
+          { status: 503 }
+        );
+      }
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -96,6 +120,7 @@ export async function POST(request: Request) {
           to: [toEmail],
           reply_to: email,
           subject: `[Portfolio] ${subject}`,
+          text: `New message from your portfolio\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,
           html: `
             <div style="font-family:Inter,Arial,sans-serif;line-height:1.6;color:#111;">
               <h2 style="margin-bottom:8px;">New message from your portfolio</h2>
@@ -110,14 +135,29 @@ export async function POST(request: Request) {
       });
 
       if (!resendRes.ok) {
+        const errBody = await resendRes.json().catch(() => null);
+        console.error(
+          "[contact] Resend API error:",
+          resendRes.status,
+          errBody?.name || "",
+          errBody?.message || ""
+        );
         return NextResponse.json(
           {
-            error: "The email provider rejected the delivery request. Please try emailing directly.",
-            notConfigured: true,
+            error: "Message could not be delivered. Please try again.",
           },
           { status: 502 }
         );
       }
+
+      const sendData = await resendRes.json().catch(() => null);
+      if (!sendData?.id) {
+        return NextResponse.json(
+          { error: "Message could not be delivered. Please try again." },
+          { status: 502 }
+        );
+      }
+      console.info("[contact] Resend email accepted:", sendData.id);
 
       return NextResponse.json({
         success: true,
@@ -151,11 +191,7 @@ export async function POST(request: Request) {
 
     // Honest response when no email transport is configured — NEVER fake success!
     return NextResponse.json(
-      {
-        error:
-          "Email delivery isn't configured on this server yet (set RESEND_API_KEY or CONTACT_WEBHOOK_URL). Please use the direct email link below.",
-        notConfigured: true,
-      },
+      { error: "Email service is temporarily unavailable.", notConfigured: true },
       { status: 503 }
     );
   } catch {

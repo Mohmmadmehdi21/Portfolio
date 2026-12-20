@@ -25,7 +25,7 @@ export function Exploring() {
               <div className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#141421]/80 p-5 transition duration-300 hover:border-[#8B5CF6]/55 hover:bg-[#171728]">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A78BFA]">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
                       {topic.label}
                     </span>
                     <span className="font-mono-tech text-xs text-[#A1A1AA]/70">
@@ -35,7 +35,7 @@ export function Exploring() {
                   <h3 className="font-display mt-4 text-lg font-bold leading-snug text-white transition group-hover:text-[#C4B5FD]">
                     {topic.title}
                   </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A1A1AA]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
                     {topic.description}
                   </p>
                 </div>

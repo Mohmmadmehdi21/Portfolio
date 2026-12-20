@@ -163,11 +163,13 @@ function HeroFallbackVisual() {
 
 export function HeroScene() {
   const reducedMotion = useReducedMotion();
+  const [maxDpr, setMaxDpr] = useState(1.5);
   const [webglReady, setWebglReady] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMaxDpr(window.matchMedia("(pointer: coarse)").matches ? 1.15 : 1.5);
     setWebglReady(detectWebGLSupport());
   }, []);
 
@@ -192,7 +194,7 @@ export function HeroScene() {
         <Canvas
           frameloop={inView ? "always" : "demand"}
           camera={{ position: [0, 0, 6.9], fov: 42 }}
-          dpr={[1, 1.5]}
+          dpr={[1, maxDpr]}
           gl={{
             antialias: true,
             alpha: true,

@@ -57,7 +57,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
               <span className="h-px w-5 bg-[#8B5CF6]/40" aria-hidden="true" />
               <span
                 className={cn(
-                  "font-mono-tech rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.14em]",
+                  "font-mono-tech rounded-full px-2.5 py-1 text-xs uppercase tracking-[0.14em]",
                   project.tier === "FEATURED"
                     ? "bg-[var(--accent-solid)] text-white"
                     : "border border-[#C4B5FD]/35 bg-[#8B5CF6]/15 text-[#C4B5FD]"
@@ -65,7 +65,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
               >
                 {project.tier}
               </span>
-              <span className="font-mono-tech rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[#D4D4D8]">
+              <span className="font-mono-tech rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.12em] text-[#D4D4D8]">
                 {project.status}
               </span>
             </div>
@@ -74,7 +74,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
               {project.title}
             </h3>
 
-            <p className="font-mono-tech mt-2 text-[11px] uppercase tracking-[0.16em] text-[#A78BFA]">
+            <p className="font-mono-tech mt-2 text-xs uppercase tracking-[0.16em] text-[#A78BFA]">
               {project.category}
             </p>
 
@@ -86,7 +86,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono-tech rounded-full border border-white/10 bg-[#141421] px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[#D4D4D8]"
+                  className="font-mono-tech rounded-full border border-white/10 bg-[#141421] px-3 py-1 text-xs uppercase tracking-[0.12em] text-[#D4D4D8]"
                 >
                   {tech}
                 </span>
@@ -97,7 +97,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
           <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
             <Link
               href={`/projects/${project.slug}`}
-              className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)] hover:shadow-[0_0_24px_rgba(124,58,237,0.5)]"
+              className="font-mono-tech inline-flex items-center gap-2 rounded-full bg-[var(--accent-solid)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition hover:bg-[var(--accent-solid-hover)] hover:shadow-[0_0_24px_rgba(124,58,237,0.5)]"
             >
               View Details
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#141421] px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6]/15"
+              className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#141421] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white transition hover:border-[#C4B5FD] hover:bg-[#8B5CF6]/15"
             >
               <Github className="h-3.5 w-3.5 text-[#A78BFA]" />
               GitHub Repo
@@ -118,7 +118,7 @@ export function ProjectCard({ project, reverse = false }: ProjectCardProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[#D4D4D8] transition hover:border-[#A78BFA] hover:text-white"
+                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#D4D4D8] transition hover:border-[#A78BFA] hover:text-white"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 Live Demo

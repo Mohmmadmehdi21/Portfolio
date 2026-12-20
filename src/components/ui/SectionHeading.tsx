@@ -29,7 +29,7 @@ export function SectionHeading({
     >
       <div
         className={cn(
-          "font-mono-tech mb-4 inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-[#A78BFA]",
+          "font-mono-tech mb-4 inline-flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-[#A78BFA]",
           align === "center" && "justify-center"
         )}
       >

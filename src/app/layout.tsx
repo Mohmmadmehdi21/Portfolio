@@ -138,6 +138,12 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable}`}
     >
       <body className="min-h-screen bg-[#080810] text-white antialiased">
+        <a
+          href="#main-content"
+          className="skip-link rounded-lg bg-white px-4 py-3 text-sm font-semibold text-[#080810] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -148,7 +154,7 @@ export default function RootLayout({
           <CustomCursor />
           <Navbar />
         </div>
-        <main className="relative z-10">{children}</main>
+        <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">{children}</main>
         <div className="no-print">
           <Footer />
         </div>

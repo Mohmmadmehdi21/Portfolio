@@ -29,6 +29,8 @@ export interface GalleryCategory {
 export interface GalleryItem {
   id: string;
   src: string;
+  width: number;
+  height: number;
   title: string;
   caption: string;
   category: GalleryCategoryId;
@@ -95,6 +97,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workspace-desk",
     src: "/images/gallery/workspace-desk.webp",
+    width: 1600,
+    height: 1200,
     title: "Desk Setup",
     caption: "Laptop, mechanical keyboard with purple RGB backlighting, mouse, and daily study essentials.",
     category: "my-workspace",
@@ -104,6 +108,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workspace-night",
     src: "/images/gallery/workspace-night.webp",
+    width: 1600,
+    height: 1200,
     title: "Late-Night Coding Atmosphere",
     caption: "Purple RGB keyboard glow and ambient lighting during focused evening sessions.",
     category: "my-workspace",
@@ -113,6 +119,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "team-community-group",
     src: "/images/gallery/team-community.webp",
+    width: 2000,
+    height: 1500,
     title: "College Team & Peers",
     caption: "Collaborating alongside peers wearing ABESIT black polo shirts.",
     category: "team-community",
@@ -122,6 +130,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "presentation-architecture",
     src: "/images/gallery/presentation-architecture.jpg",
+    width: 1448,
+    height: 1086,
     title: "System Architecture Walkthrough",
     caption: "Explaining application layers, backend services, and cloud database structure on the classroom display.",
     category: "technical-presentations",
@@ -131,6 +141,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "presentation-discussion",
     src: "/images/gallery/presentation-discussion.jpg",
+    width: 1448,
+    height: 1086,
     title: "Technical Discussion & Problem Framing",
     caption: "Presenting current challenges and proposed technical direction with teammates.",
     category: "technical-presentations",
@@ -142,6 +154,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-online-flutter-demo",
     src: "/images/gallery/workshop/online-flutter-demo.jpg",
+    width: 1600,
+    height: 671,
     title: "Live Flutter Application Demonstration",
     caption: "Walking students through Dart code and a running Registration Form app during an online session.",
     category: "workshop-knowledge-sharing",
@@ -152,6 +166,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-online-meet-chat",
     src: "/images/gallery/workshop/online-meet-chat.jpg",
+    width: 1366,
+    height: 642,
     title: "Online Interaction & Chat Engagement",
     caption: "Coordinating an interactive break activity with participating students over Google Meet chat.",
     category: "workshop-knowledge-sharing",
@@ -162,6 +178,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-online-meet-session",
     src: "/images/gallery/workshop/online-meet-session.jpg",
+    width: 1366,
+    height: 642,
     title: "Virtual Workshop Classroom",
     caption: "Hosting participating college students in an online workshop session (participant details obscured).",
     category: "workshop-knowledge-sharing",
@@ -172,6 +190,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-online-interactive-quiz",
     src: "/images/gallery/workshop/online-interactive-quiz.jpg",
+    width: 1366,
+    height: 768,
     title: "Interactive Quiz Activity",
     caption: "Running an interactive Blooket session to keep online learners engaged between coding segments.",
     category: "workshop-knowledge-sharing",
@@ -182,6 +202,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-online-quiz-standings",
     src: "/images/gallery/workshop/online-quiz-standings.jpg",
+    width: 1366,
+    height: 768,
     title: "Session Activity Wrap-Up",
     caption: "Wrapping up the interactive online quiz round with participating students.",
     category: "workshop-knowledge-sharing",
@@ -194,6 +216,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-offline-lab-demo",
     src: "/images/gallery/workshop/offline-lab-demo.jpg",
+    width: 1600,
+    height: 900,
     title: "Practical Lab Demonstration",
     caption: "Guiding students in the computer lab while running Flutter code on the instructor laptop.",
     category: "workshop-knowledge-sharing",
@@ -204,6 +228,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-offline-hands-on-guidance",
     src: "/images/gallery/workshop/offline-hands-on-guidance.jpg",
+    width: 1600,
+    height: 1200,
     title: "One-on-One Student Guidance",
     caption: "Stepping over to lab desks to help students debug and follow along during hands-on practice.",
     category: "workshop-knowledge-sharing",
@@ -214,6 +240,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-offline-classroom-lecture",
     src: "/images/gallery/workshop/offline-classroom-lecture.jpg",
+    width: 1600,
+    height: 900,
     title: "In-Person Classroom Session",
     caption: "Explaining Flutter concepts at the podium to students seated across the computer lab.",
     category: "workshop-knowledge-sharing",
@@ -224,6 +252,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-offline-setup-walkthrough",
     src: "/images/gallery/workshop/offline-setup-walkthrough.jpg",
+    width: 1600,
+    height: 900,
     title: "Environment Setup Walkthrough",
     caption: "Demonstrating Flutter CLI setup on the classroom projection wall while students follow on their laptops.",
     category: "workshop-knowledge-sharing",
@@ -234,6 +264,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "workshop-offline-interactive-teaching",
     src: "/images/gallery/workshop/offline-interactive-teaching.jpg",
+    width: 1600,
+    height: 900,
     title: "Interactive Discussion & Q&A",
     caption: "Addressing student questions and discussing practical application building in the classroom.",
     category: "workshop-knowledge-sharing",

@@ -65,10 +65,10 @@ export function About() {
                       aria-hidden="true"
                     />
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C4B5FD]">
+                      <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#C4B5FD]">
                         ID // {profile.monogram}
                       </span>
-                      <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+                      <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#C4B5FD]">
                         Photo Slot
                       </span>
                     </div>
@@ -80,12 +80,12 @@ export function About() {
                       <p className="font-display mt-5 text-2xl font-bold uppercase tracking-[0.06em] text-white">
                         {profile.fullName}
                       </p>
-                      <p className="font-mono-tech mt-1 text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                      <p className="font-mono-tech mt-1 text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                         Full Stack · Software
                       </p>
-                      <p className="mt-4 max-w-[210px] text-[11px] leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-4 max-w-[210px] text-sm leading-relaxed text-[#A1A1AA]">
                         Drop your photo at{" "}
-                        <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono-tech text-[10px] text-[#C4B5FD]">
+                        <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono-tech text-xs text-[#C4B5FD]">
                           public/images/profile.jpg
                         </code>
                       </p>
@@ -98,7 +98,7 @@ export function About() {
                     <MapPin className="h-3.5 w-3.5 text-[#A78BFA]" />
                     {profile.location}
                   </span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#A78BFA]">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A78BFA]">
                     B.Tech CSE
                   </span>
                 </div>
@@ -130,29 +130,29 @@ export function About() {
               <div className="rounded-2xl border border-[#8B5CF6]/25 bg-[#141421]/80 p-5">
                 <div className="flex items-center gap-2 text-[#A78BFA]">
                   <GraduationCap className="h-4 w-4" />
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em]">
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.2em]">
                     Education
                   </span>
                 </div>
                 <p className="font-display mt-2.5 text-base font-semibold text-white">
                   {profile.education.degree}
                 </p>
-                <p className="mt-1 text-xs text-[#D4D4D8]">{profile.education.field}</p>
-                <p className="mt-1.5 text-xs text-[#A1A1AA]">{profile.education.institution}</p>
-                <p className="font-mono-tech mt-2 text-[10px] uppercase tracking-wider text-[#A78BFA]">
+                <p className="mt-1 text-sm text-[#D4D4D8]">{profile.education.field}</p>
+                <p className="mt-1.5 text-sm text-[#A1A1AA]">{profile.education.institution}</p>
+                <p className="font-mono-tech mt-2 text-xs uppercase tracking-wider text-[#A78BFA]">
                   {profile.education.period}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-[#8B5CF6]/25 bg-[#141421]/80 p-5">
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A78BFA]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
                   Certifications &amp; Bootcamps
                 </p>
                 <ul className="mt-2.5 space-y-2.5">
                   {profile.credentials.map((cred) => (
-                    <li key={cred.id} className="text-xs leading-snug">
+                    <li key={cred.id} className="text-sm leading-snug">
                       <p className="font-medium text-white">{cred.title}</p>
-                      <p className="font-mono-tech mt-0.5 text-[10px] uppercase tracking-wider text-[#A1A1AA]">
+                      <p className="font-mono-tech mt-0.5 text-xs uppercase tracking-wider text-[#A1A1AA]">
                         {cred.date}
                       </p>
                     </li>

@@ -105,7 +105,7 @@ export function Journey() {
                     }
                   >
                     <div className="rounded-2xl border border-[rgba(139,92,246,0.22)] bg-[#141421]/85 p-6 transition hover:border-[#A78BFA]/50">
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                      <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                         {milestone.phase}
                       </span>
                       <h3 className="font-display mt-2 text-xl font-bold text-white sm:text-2xl">
@@ -125,7 +125,7 @@ export function Journey() {
                         {milestone.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="font-mono-tech rounded-full border border-white/10 bg-[#0C0C16] px-2.5 py-0.5 text-[9px] uppercase tracking-wider text-[#D4D4D8]"
+                            className="font-mono-tech rounded-full border border-white/10 bg-[#0C0C16] px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#D4D4D8]"
                           >
                             {tag}
                           </span>

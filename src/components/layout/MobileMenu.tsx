@@ -39,9 +39,11 @@ export function MobileMenu({
         open ? "visible pointer-events-auto opacity-100" : "invisible pointer-events-none opacity-0"
       }`}
       aria-hidden={!open}
+      inert={!open}
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
+      id="mobile-navigation"
     >
       <div className="ambient-orb pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-50" />
       <div className="relative flex h-full flex-col justify-between px-6 py-6 sm:px-10">
@@ -54,7 +56,7 @@ export function MobileMenu({
             <span className="font-display flex h-9 w-9 items-center justify-center rounded-lg border border-[#8B5CF6]/50 bg-[#141421] text-xs font-bold tracking-wider text-white">
               {profile.monogram}
             </span>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#A1A1AA]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A1A1AA]">
               {profile.fullName}
             </span>
           </Link>
@@ -62,7 +64,7 @@ export function MobileMenu({
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8B5CF6]/35 bg-[#141421] text-white transition hover:border-[#A78BFA]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#8B5CF6]/35 bg-[#141421] text-white transition hover:border-[#A78BFA]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -104,7 +106,7 @@ export function MobileMenu({
             <Link
               href={profile.hasResumePdf ? profile.resumePdfUrl : "/resume"}
               onClick={onClose}
-              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-white"
+              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-white"
             >
               <FileText className="h-3.5 w-3.5" />
               Resume
@@ -117,14 +119,14 @@ export function MobileMenu({
                   href={link.href}
                   target={link.id === "email" ? undefined : "_blank"}
                   rel={link.id === "email" ? undefined : "noopener noreferrer"}
-                  className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-white"
+                  className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-white"
                 >
                   {link.label}
                   <ArrowUpRight className="h-3 w-3" />
                 </a>
               ))}
           </div>
-          <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+          <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
             {profile.location} · {profile.email}
           </p>
         </div>

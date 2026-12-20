@@ -1,4 +1,8 @@
-# Mohd Mehdi — Personal Portfolio
+# MOHD MEHDI — Full Stack Developer
+
+## Live Portfolio
+
+🌐 [Visit My Portfolio](https://mohd.mehdi-portfolio.workers.dev/)
 
 A cinematic, responsive personal developer portfolio representing **MOHD MEHDI** — **Full Stack Developer | Software Developer**, built with **Next.js (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **GSAP**, and **React Three Fiber / Three.js**.
 
@@ -31,9 +35,9 @@ It brings together:
 
 ## Implemented Features
 
-- **Responsive Dark-Purple Visual System:** Crafted for desktop, tablet, and mobile viewports with zero horizontal overflow and accessible contrast.
-- **Interactive Navigation:** Fixed desktop navbar with active section tracking, smooth anchor scrolling, scroll progress indicator, and animated full-screen mobile menu.
-- **Cinematic Intro & Scroll Choreography:** Session-aware skippable preloader, GSAP ScrollTrigger reveals, text reveals, parallax hero depth, magnetic buttons, and `prefers-reduced-motion` support.
+- **Responsive Design Support:** Fluid mobile-first layout tuned from 320px phones through tablets, laptops, and wide desktop screens with zero horizontal overflow, accessible 44px touch targets, and WCAG AA solid-purple button contrast (`--accent-solid`).
+- **Interactive Navigation:** Fixed desktop navbar with active section tracking, smooth anchor scrolling, frame-throttled scroll progress indicator, and accessible full-screen mobile menu.
+- **Cinematic Intro & Scroll Choreography:** Session-aware skippable preloader, lightweight `IntersectionObserver`-backed reveal animations, text reveals, parallax hero depth, magnetic buttons, and `prefers-reduced-motion` support.
 - **Interactive 3D Hero & Tech Stack Visualization:** Lazy-loaded React Three Fiber / Three.js geometric core and interactive orbiting skills ecosystem using native WebGL `<sprite>` labels, raycast pointer interactions, WebGL error boundaries, `IntersectionObserver` off-screen pausing, and mobile/no-WebGL fallbacks.
 - **GitHub-Verified Project Showcase:** Filterable project showcase with dedicated static detail routes for:
   - [`ResolveX`](https://github.com/Mohmmadmehdi21/ResolveX) (`/projects/resolvex`) — Full-stack society management monorepo (Next.js, Expo React Native, TypeScript, Firebase)
@@ -41,7 +45,9 @@ It brings together:
   - [`CollageApp`](https://github.com/Mohmmadmehdi21/CollageApp) (`/projects/collageapp`) — Multi-screen Flutter & Firebase student campus prototype
 - **Dedicated Personal Gallery (`/personal-gallery`):** Category-grouped responsive masonry layout preserving natural aspect ratios, lazy-loaded images, category filters, and a full-screen **Lightbox** with Previous/Next buttons, keyboard navigation (`←` / `→` / `Esc`), and body scroll lock.
 - **Validated Contact Form & API (`/api/contact`):** Client and server Zod validation, honeypot field, submit-timing check, IP rate limiting, Resend or HTTPS webhook delivery, and an honest HTTP `503` pre-filled `mailto:` fallback when no mail provider is configured.
+- **Main Sections:** Hero, About Me, Philosophy, Skills & Tech Stack, Featured Projects, Achievements & Leadership, Growth Timeline (Journey), Beyond Coding, Currently Exploring, Contact, and Footer.
 - **SEO & Utility Routes:** Dynamic Open Graph metadata, JSON-LD `Person` schema, `sitemap.xml`, `robots.txt`, custom `404` page, and print-ready `/resume` page.
+- **Dual Hosting Config:** Standard Next.js build plus `vinext` / Cloudflare Workers build configuration (`vite.config.ts`, `cloudflare.config.ts`).
 
 ---
 
@@ -151,11 +157,14 @@ Never commit `.env`, `.env.local`, or real API keys.
 From `package.json`:
 
 ```bash
-npm run dev        # Start Next.js development server (Turbopack)
-npm run build      # Build optimized production bundle
-npm run start      # Start production server
-npm run lint       # Run ESLint checks
-npm run typecheck  # Run TypeScript type check (tsc --noEmit)
+npm run dev           # Start Next.js development server (Turbopack)
+npm run build         # Build optimized Next.js production bundle
+npm run start         # Start Next.js production server
+npm run lint          # Run ESLint checks
+npm run typecheck     # Run Next.js typegen + TypeScript check (tsc --noEmit)
+npm run dev:vinext    # Start Vite/vinext dev server on port 3001
+npm run build:vinext  # Build vinext / Cloudflare Workers bundle
+npm run start:vinext  # Preview built vinext bundle
 ```
 
 ---

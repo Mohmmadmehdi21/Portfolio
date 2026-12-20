@@ -64,7 +64,7 @@ export function Philosophy() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <p className="font-mono-tech mb-6 text-[11px] uppercase tracking-[0.26em] text-[#A78BFA]">
+        <p className="font-mono-tech mb-6 text-xs uppercase tracking-[0.26em] text-[#A78BFA]">
           04 / Editorial Philosophy
         </p>
 
@@ -98,7 +98,7 @@ export function Philosophy() {
                   {line}
                 </p>
               </div>
-              <span className="font-mono-tech hidden text-[10px] uppercase tracking-[0.24em] text-[#A1A1AA] sm:inline">
+              <span className="font-mono-tech hidden text-xs uppercase tracking-[0.24em] text-[#A1A1AA] sm:inline">
                 Principle
               </span>
             </div>

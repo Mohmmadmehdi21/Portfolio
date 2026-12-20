@@ -134,7 +134,7 @@ export function Preloader() {
             <span
               key={role}
               data-intro-role
-              className="font-mono-tech inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-[#A78BFA] sm:text-xs"
+              className="font-mono-tech inline-flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-[#A78BFA] sm:text-xs"
             >
               {role}
               {index < profile.roles.length - 1 ? (
@@ -150,7 +150,7 @@ export function Preloader() {
             e.stopPropagation();
             setVisible(false);
           }}
-          className="font-mono-tech mt-10 text-[10px] uppercase tracking-[0.24em] text-[#A1A1AA]/70 transition hover:text-white cursor-pointer"
+          className="font-mono-tech mt-10 text-xs uppercase tracking-[0.24em] text-[#A1A1AA]/70 transition hover:text-white cursor-pointer"
         >
           Skip Intro
         </button>

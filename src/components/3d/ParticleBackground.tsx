@@ -26,12 +26,16 @@ export function ParticleBackground({
     let width = 0;
     let height = 0;
     let rafId = 0;
+    let inView = false;
+    let pageVisible = !document.hidden;
+    let particles: { x: number; y: number; r: number; vx: number; vy: number; a: number }[] = [];
 
     const resize = () => {
       const parent = canvas.parentElement;
       width = parent ? parent.clientWidth : window.innerWidth;
       height = parent ? parent.clientHeight : window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.15 : 1.5);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
@@ -41,7 +45,7 @@ export function ParticleBackground({
 
     resize();
 
-    const particles = Array.from({ length: count }, () => ({
+    particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       r: Math.random() * 1.6 + 0.5,
@@ -66,16 +70,47 @@ export function ParticleBackground({
         ctx.fillStyle = `rgba(196, 181, 253, ${p.a})`;
         ctx.fill();
       }
-      if (!reducedMotion) {
+      if (!reducedMotion && inView && pageVisible) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
+    const start = () => {
+      if (reducedMotion || !inView || !pageVisible || rafId) return;
+      rafId = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+    const observer = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) start();
+          else stop();
+        }, { threshold: 0 })
+      : null;
+    if (observer && canvas.parentElement) observer.observe(canvas.parentElement);
+    else inView = true;
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) start();
+      else stop();
+    };
+    const onResize = () => {
+      resize();
+      if (reducedMotion) draw();
+    };
     draw();
-    window.addEventListener("resize", resize);
+    start();
+    window.addEventListener("resize", onResize, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
-      window.removeEventListener("resize", resize);
-      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      observer?.disconnect();
+      stop();
     };
   }, [density, reducedMotion]);
 

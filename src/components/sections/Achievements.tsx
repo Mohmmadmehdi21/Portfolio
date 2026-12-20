@@ -91,7 +91,7 @@ export function Achievements() {
             title="ACHIEVEMENTS & LEADERSHIP."
             description="Verified bootcamp participation, college-level hackathon shortlisting, and student technical leadership—separate from professional employment experience."
           />
-          <span className="font-mono-tech self-start rounded-full border border-[#8B5CF6]/35 bg-[#141421] px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD] lg:self-auto">
+          <span className="font-mono-tech self-start rounded-full border border-[#8B5CF6]/35 bg-[#141421] px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#C4B5FD] lg:self-auto">
             Academic &amp; Campus Track
           </span>
         </div>
@@ -112,11 +112,11 @@ export function Achievements() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-[#C4B5FD]">
                       <Award className="h-5 w-5" />
                     </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                       {bootcampEntry.category}
                     </span>
                   </div>
-                  <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+                  <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-1 text-xs uppercase tracking-[0.16em] text-[#C4B5FD]">
                     {bootcampEntry.initiative}
                   </span>
                 </div>
@@ -129,7 +129,7 @@ export function Achievements() {
                   <div className="rounded-2xl border border-white/10 bg-[#141421]/85 p-4">
                     <div className="flex items-center gap-2 text-[#A78BFA]">
                       <Clock className="h-3.5 w-3.5" />
-                      <span className="font-mono-tech text-[9px] uppercase tracking-[0.2em]">
+                      <span className="font-mono-tech text-xs uppercase tracking-[0.2em]">
                         Duration
                       </span>
                     </div>
@@ -141,7 +141,7 @@ export function Achievements() {
                   <div className="rounded-2xl border border-white/10 bg-[#141421]/85 p-4">
                     <div className="flex items-center gap-2 text-[#A78BFA]">
                       <Building2 className="h-3.5 w-3.5" />
-                      <span className="font-mono-tech text-[9px] uppercase tracking-[0.2em]">
+                      <span className="font-mono-tech text-xs uppercase tracking-[0.2em]">
                         Organized By
                       </span>
                     </div>
@@ -153,10 +153,10 @@ export function Achievements() {
               </div>
 
               <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+                <span className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
                   Initiative: <span className="text-white">{bootcampEntry.initiative}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#C4B5FD]">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#C4B5FD]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Verified Program
                 </span>
@@ -178,11 +178,11 @@ export function Achievements() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C4B5FD]/40 bg-[#8B5CF6]/20 text-[#C4B5FD]">
                       <Users className="h-5 w-5" />
                     </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                       {leadershipEntry.category}
                     </span>
                   </div>
-                  <span className="font-mono-tech rounded-full bg-[var(--accent-solid)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-white">
+                  <span className="font-mono-tech rounded-full bg-[var(--accent-solid)] px-3 py-1 text-xs uppercase tracking-[0.16em] text-white">
                     {leadershipEntry.abbreviation}
                   </span>
                 </div>
@@ -193,7 +193,7 @@ export function Achievements() {
 
                 <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-4 py-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C4B5FD] shadow-[0_0_8px_#C4B5FD]" />
-                  <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] text-white">
+                  <span className="font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-white">
                     {leadershipEntry.position}
                   </span>
                 </div>
@@ -212,7 +212,7 @@ export function Achievements() {
               </div>
 
               <div className="relative z-10 mt-6 border-t border-white/10 pt-5">
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
                   Student Organization Role · Non-Employment Leadership
                 </p>
               </div>
@@ -234,7 +234,7 @@ export function Achievements() {
                   <Trophy className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                     Hackathon Recognition · {hackathonEntry.level}
                   </p>
                   <h3 className="font-display mt-1 text-2xl font-bold uppercase tracking-[-0.02em] text-white sm:text-3xl">
@@ -243,7 +243,7 @@ export function Achievements() {
                 </div>
               </div>
 
-              <span className="font-mono-tech self-start rounded-full border border-[#C4B5FD]/40 bg-[#8B5CF6]/15 px-4 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#C4B5FD] sm:self-center">
+              <span className="font-mono-tech self-start rounded-full border border-[#C4B5FD]/40 bg-[#8B5CF6]/15 px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-[#C4B5FD] sm:self-center">
                 {hackathonEntry.achievement} · {hackathonEntry.level}
               </span>
             </div>
@@ -273,7 +273,7 @@ export function Achievements() {
                         <Calendar className="h-3.5 w-3.5 text-[#A78BFA]" />
                         {entry.year}
                       </span>
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#A78BFA]">
+                      <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A78BFA]">
                         {entry.level}
                       </span>
                     </div>

@@ -53,11 +53,11 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
               <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-              <span className="font-mono-tech ml-2 text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD]">
+              <span className="font-mono-tech ml-2 text-xs uppercase tracking-[0.2em] text-[#C4B5FD]">
                 RESOLVEX // MONOREPO WORKSPACE
               </span>
             </div>
-            <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+            <span className="font-mono-tech rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#C4B5FD]">
               WEB + MOBILE + FIREBASE
             </span>
           </div>
@@ -66,7 +66,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
             {/* Workspace hierarchy panel */}
             <div className="flex flex-col justify-between rounded-xl border border-[#8B5CF6]/20 bg-[#11111D] p-3.5 sm:col-span-5">
               <div>
-                <p className="font-mono-tech text-[9px] uppercase tracking-[0.18em] text-[#A78BFA]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A78BFA]">
                   Data Hierarchy
                 </p>
                 <div className="mt-3 space-y-2">
@@ -78,7 +78,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
                   ].map((row) => (
                     <div
                       key={row.label}
-                      className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#161626] px-2.5 py-2 text-[11px] text-[#E4E4E7]"
+                      className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#161626] px-2.5 py-2 text-xs text-[#E4E4E7]"
                     >
                       <row.icon className="h-3.5 w-3.5 shrink-0 text-[#A78BFA]" />
                       <span className="truncate">{row.label}</span>
@@ -86,7 +86,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
                   ))}
                 </div>
               </div>
-              <p className="font-mono-tech mt-3 text-[9px] uppercase tracking-wider text-[#A1A1AA]">
+              <p className="font-mono-tech mt-3 text-xs uppercase tracking-wider text-[#A1A1AA]">
                 Ajanta Gen-X Demo Seed
               </p>
             </div>
@@ -108,17 +108,17 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
                     <p className="font-display mt-2 text-sm font-semibold text-white">
                       {card.title}
                     </p>
-                    <p className="text-[10px] text-[#A1A1AA]">{card.sub}</p>
+                    <p className="text-xs text-[#A1A1AA]">{card.sub}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-xl border border-[#8B5CF6]/25 bg-[#141421] p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+                  <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C4B5FD]">
                     Packages
                   </span>
-                  <span className="font-mono-tech text-[9px] text-[#A1A1AA]">
+                  <span className="font-mono-tech text-xs text-[#A1A1AA]">
                     npm workspaces
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
                     (pkg) => (
                       <span
                         key={pkg}
-                        className="font-mono-tech rounded-md border border-white/10 bg-[#0B0B14] px-2 py-0.5 text-[9px] text-[#D4D4D8]"
+                        className="font-mono-tech rounded-md border border-white/10 bg-[#0B0B14] px-2 py-0.5 text-xs text-[#D4D4D8]"
                       >
                         {pkg}
                       </span>
@@ -138,7 +138,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
             </div>
           </div>
 
-          <div className="font-mono-tech mt-3 text-[9px] uppercase tracking-[0.18em] text-[#A1A1AA]/70">
+          <div className="font-mono-tech mt-3 text-xs uppercase tracking-[0.18em] text-[#A1A1AA]/70">
             Architectural UI preview · verified against GitHub monorepo
           </div>
         </div>
@@ -150,11 +150,11 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <Wallet className="h-4 w-4 text-[#A78BFA]" />
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-white">
                 EXPENSETRACKER · FLUTTER
               </span>
             </div>
-            <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C4B5FD]">
               FIREBASE + FL_CHART
             </span>
           </div>
@@ -162,7 +162,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
           <div className="mt-4 grid flex-1 gap-3 sm:grid-cols-12">
             <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#12121E] p-3.5 sm:col-span-5">
               <div>
-                <p className="font-mono-tech text-[9px] uppercase tracking-wider text-[#A1A1AA]">
+                <p className="font-mono-tech text-xs uppercase tracking-wider text-[#A1A1AA]">
                   Spending Distribution
                 </p>
                 <div className="mt-4 flex items-center justify-center">
@@ -174,7 +174,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
               <div className="mt-4 space-y-1.5">
                 {["Dashboard & Budgets", "Multi-Currency Service", "Dark / Light Theme"].map(
                   (label) => (
-                    <div key={label} className="flex items-center gap-2 text-[10px] text-[#D4D4D8]">
+                    <div key={label} className="flex items-center gap-2 text-xs text-[#D4D4D8]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" />
                       {label}
                     </div>
@@ -198,21 +198,21 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
                       <row.icon className="h-4 w-4 shrink-0 text-[#A78BFA]" />
                       <span className="truncate text-xs font-medium text-white">{row.title}</span>
                     </div>
-                    <span className="font-mono-tech ml-2 shrink-0 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-2 py-0.5 text-[8px] uppercase text-[#C4B5FD]">
+                    <span className="font-mono-tech ml-2 shrink-0 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 px-2 py-0.5 text-xs uppercase text-[#C4B5FD]">
                       {row.tag}
                     </span>
                   </div>
                 ))}
               </div>
               <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-3.5 py-2.5">
-                <p className="font-mono-tech text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+                <p className="font-mono-tech text-xs uppercase tracking-wider text-[#C4B5FD]">
                   19 Dart source files · lib/screens, services, theme
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="font-mono-tech mt-3 text-[9px] uppercase tracking-[0.18em] text-[#A1A1AA]/70">
+          <div className="font-mono-tech mt-3 text-xs uppercase tracking-[0.18em] text-[#A1A1AA]/70">
             Conceptual preview · verified against ExpenseTracker repository
           </div>
         </div>
@@ -225,11 +225,11 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-[#C4B5FD]" />
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-white">
                 COLLAGEAPP · STUDENT PORTAL
               </span>
             </div>
-            <span className="font-mono-tech rounded-full border border-[#C4B5FD]/35 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-[9px] uppercase tracking-wider text-[#C4B5FD]">
+            <span className="font-mono-tech rounded-full border border-[#C4B5FD]/35 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#C4B5FD]">
               FLUTTER PROTOTYPE
             </span>
           </div>
@@ -249,7 +249,7 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
               >
                 <mod.icon className="h-4 w-4 text-[#A78BFA]" />
                 <p className="font-display mt-3 text-xs font-semibold text-white">{mod.label}</p>
-                <span className="font-mono-tech mt-0.5 text-[8px] uppercase text-[#A1A1AA]">
+                <span className="font-mono-tech mt-0.5 text-xs uppercase text-[#A1A1AA]">
                   Flutter Screen
                 </span>
               </div>
@@ -257,14 +257,14 @@ export function ProjectMockup({ type, screenshotPath, title }: ProjectMockupProp
           </div>
 
           <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#141421] px-3.5 py-2.5">
-            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#C4B5FD]">
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#C4B5FD]">
               Firebase Auth · Firestore · Google Maps
             </span>
-            <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#A1A1AA]">
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A1A1AA]">
               19 Dart files
             </span>
           </div>
-          <div className="font-mono-tech mt-2.5 text-[9px] uppercase tracking-[0.18em] text-[#A1A1AA]/70">
+          <div className="font-mono-tech mt-2.5 text-xs uppercase tracking-[0.18em] text-[#A1A1AA]/70">
             Conceptual screen map · verified against CollageApp repository
           </div>
         </div>

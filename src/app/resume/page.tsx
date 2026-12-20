@@ -19,7 +19,7 @@ export default function ResumePage() {
         <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-mono-tech inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-white"
+            className="font-mono-tech inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Portfolio
@@ -29,7 +29,7 @@ export default function ResumePage() {
               <a
                 href={profile.resumePdfUrl}
                 download
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white hover:bg-[#8B5CF6]/15"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/45 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white hover:bg-[#8B5CF6]/15"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download PDF
@@ -47,14 +47,14 @@ export default function ResumePage() {
             <p className="mt-1 text-sm font-medium text-[#A78BFA] print:text-neutral-700">
               {profile.roleLine}
             </p>
-            <p className="font-mono-tech mt-3 text-[11px] text-[#A1A1AA] print:text-neutral-600">
+            <p className="font-mono-tech mt-3 text-xs text-[#A1A1AA] print:text-neutral-600">
               {profile.email} · {profile.location}
               {profile.showPhonePublicly ? ` · ${profile.phone}` : ""}
             </p>
           </header>
 
           <section className="mt-7">
-            <h2 className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
+            <h2 className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
               Education
             </h2>
             <div className="mt-2">
@@ -64,7 +64,7 @@ export default function ResumePage() {
               <p className="text-sm text-[#D4D4D8] print:text-neutral-800">
                 {profile.education.institution}, {profile.education.location}
               </p>
-              <p className="text-xs text-[#A1A1AA] print:text-neutral-600">
+              <p className="text-sm text-[#A1A1AA] print:text-neutral-600">
                 {profile.education.period}
                 {profile.education.showCgpa && profile.education.cgpa
                   ? ` · CGPA: ${profile.education.cgpa}`
@@ -74,7 +74,7 @@ export default function ResumePage() {
           </section>
 
           <section className="mt-7">
-            <h2 className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
+            <h2 className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
               Selected Projects
             </h2>
             <div className="mt-3 space-y-4">
@@ -84,14 +84,14 @@ export default function ResumePage() {
                     <h3 className="font-semibold text-white print:text-black">
                       {p.title} — <span className="font-normal text-[#A1A1AA] print:text-neutral-700">{p.subtitle}</span>
                     </h3>
-                    <span className="font-mono-tech text-[10px] uppercase text-[#A78BFA] print:text-neutral-600">
+                    <span className="font-mono-tech text-xs uppercase text-[#A78BFA] print:text-neutral-600">
                       {p.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#D4D4D8] print:text-neutral-800">
+                  <p className="mt-1 text-sm leading-relaxed text-[#D4D4D8] print:text-neutral-800">
                     {p.shortDescription}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#A1A1AA] print:text-neutral-600">
+                  <p className="mt-1 text-xs text-[#A1A1AA] print:text-neutral-600">
                     Stack: {p.technologies.join(", ")}
                   </p>
                 </div>
@@ -100,14 +100,14 @@ export default function ResumePage() {
           </section>
 
           <section className="mt-7">
-            <h2 className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
+            <h2 className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
               Technical Skills
             </h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {skillCategories.map((cat) => (
                 <div key={cat.id}>
                   <p className="text-xs font-semibold text-white print:text-black">{cat.label}</p>
-                  <p className="mt-0.5 text-xs text-[#A1A1AA] print:text-neutral-700">
+                  <p className="mt-0.5 text-sm text-[#A1A1AA] print:text-neutral-700">
                     {cat.skills.map((s) => s.name).join(", ")}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function ResumePage() {
           </section>
 
           <section className="mt-7">
-            <h2 className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
+            <h2 className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[#C4B5FD] print:text-black">
               Certifications &amp; Bootcamps
             </h2>
             <div className="mt-3 space-y-3">
@@ -139,7 +139,7 @@ export default function ResumePage() {
           </section>
 
           <section className="mt-7 border-t border-white/10 pt-5 print:border-black/15">
-            <p className="text-xs text-[#A1A1AA] print:text-neutral-700">
+            <p className="text-sm text-[#A1A1AA] print:text-neutral-700">
               Languages: {profile.languages.join(", ")}
             </p>
           </section>

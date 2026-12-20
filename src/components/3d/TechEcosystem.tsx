@@ -296,7 +296,7 @@ function TechFallbackOrbit({ activeCategoryId, onSelectCategory }: EcosystemProp
               type="button"
               onClick={() => onSelectCategory(cat.id)}
               style={{ left: `${x}%`, top: `${y}%` }}
-              className={`font-mono-tech absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.14em] transition cursor-pointer ${
+              className={`font-mono-tech absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1 text-xs uppercase tracking-[0.14em] transition cursor-pointer ${
                 active
                   ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_20px_rgba(124,58,237,0.6)]"
                   : "border-[#8B5CF6]/35 bg-[#10101A] text-[#C4B5FD] hover:border-[#A78BFA]"
@@ -313,11 +313,13 @@ function TechFallbackOrbit({ activeCategoryId, onSelectCategory }: EcosystemProp
 
 export function TechEcosystem(props: EcosystemProps) {
   const reducedMotion = useReducedMotion();
+  const [maxDpr, setMaxDpr] = useState(1.5);
   const [webglReady, setWebglReady] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMaxDpr(window.matchMedia("(pointer: coarse)").matches ? 1.15 : 1.5);
     setWebglReady(detectWebGLSupport());
   }, []);
 
@@ -342,7 +344,7 @@ export function TechEcosystem(props: EcosystemProps) {
         <Canvas
           frameloop={inView ? "always" : "demand"}
           camera={{ position: [0, 3.2, 8.8], fov: 44 }}
-          dpr={[1, 1.5]}
+          dpr={[1, maxDpr]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         >
           <ambientLight intensity={0.6} />

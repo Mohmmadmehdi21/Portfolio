@@ -57,7 +57,7 @@ export function Skills() {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveId(cat.id)}
-                className={`font-mono-tech rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition cursor-pointer ${
+                className={`font-mono-tech rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] transition cursor-pointer ${
                   isActive
                     ? "border-[#C4B5FD] bg-[var(--accent-solid)] text-white shadow-[0_0_22px_rgba(124,58,237,0.48)]"
                     : "border-[rgba(139,92,246,0.28)] bg-[#141421] text-[#A1A1AA] hover:border-[#A78BFA] hover:text-white"
@@ -72,7 +72,7 @@ export function Skills() {
         <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
           {/* Interactive 3D Orbit Canvas */}
           <ScrollReveal className="relative min-h-[340px] overflow-hidden rounded-3xl border border-[rgba(139,92,246,0.25)] bg-[#080810] lg:col-span-6 lg:min-h-[460px]">
-            <div className="font-mono-tech pointer-events-none absolute left-5 top-5 z-10 rounded-full border border-[#8B5CF6]/30 bg-[#10101A]/85 px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-[#C4B5FD]">
+            <div className="font-mono-tech pointer-events-none absolute left-5 top-5 z-10 rounded-full border border-[#8B5CF6]/30 bg-[#10101A]/85 px-3 py-1 text-xs uppercase tracking-[0.2em] text-[#C4B5FD]">
               Select Any Orbit Node
             </div>
             <TechEcosystem
@@ -86,14 +86,14 @@ export function Skills() {
             <div>
               <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
                 <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A78BFA]">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A78BFA]">
                     Active Layer
                   </p>
                   <h3 className="font-display mt-1 text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
                     {activeCategory.label}
                   </h3>
                 </div>
-                <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3 py-1 text-[10px] uppercase tracking-wider text-[#C4B5FD]">
+                <span className="font-mono-tech rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3 py-1 text-xs uppercase tracking-wider text-[#C4B5FD]">
                   {activeCategory.skills.length} items
                 </span>
               </div>
@@ -113,12 +113,12 @@ export function Skills() {
                         {skill.name}
                       </p>
                       <span
-                        className={`font-mono-tech shrink-0 rounded-full border px-2 py-0.5 text-[9px] uppercase tracking-wider ${levelStyle[skill.level]}`}
+                        className={`font-mono-tech shrink-0 rounded-full border px-2 py-0.5 text-xs uppercase tracking-wider ${levelStyle[skill.level]}`}
                       >
                         {skill.level}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
                       {skill.summary}
                     </p>
                   </div>
@@ -127,14 +127,14 @@ export function Skills() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
-              <span className="font-mono-tech text-[9px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
                 Scale:
               </span>
               {(["Building", "Working Knowledge", "Exploring", "Learning"] as ExperienceLevel[]).map(
                 (lvl) => (
                   <span
                     key={lvl}
-                    className={`font-mono-tech rounded-full border px-2.5 py-0.5 text-[9px] uppercase tracking-wider ${levelStyle[lvl]}`}
+                    className={`font-mono-tech rounded-full border px-2.5 py-0.5 text-xs uppercase tracking-wider ${levelStyle[lvl]}`}
                   >
                     {lvl}
                   </span>
